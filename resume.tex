@@ -1,0 +1,130 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=0.4in,right=0.4in,top=0.35in,bottom=0.3in]{geometry}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+\definecolor{linkblue}{RGB}{85,85,85}
+% Highlighted link: bold, blue, underlined
+\newcommand{\link}[2]{\href{#1}{\textbf{\underline{#2}}}}
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\pdfgentounicode=1
+
+% Section: bold caps with a rule underneath
+\titleformat{\section}{\bfseries\large\uppercase}{}{0em}{}[\vspace{-9pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+% Entry with a second italic line: {title}{date}{subtitle}{place}
+\newcommand{\entry}[4]{%
+  \begin{tabular*}{\textwidth}{@{\hspace{6pt}}l@{\extracolsep{\fill}}r}
+    #1 & \textbf{#2} \\
+    \small\textit{#3} & \small\textit{#4} \\
+  \end{tabular*}\par\vspace{-1pt}}
+
+% One-line entry: {title}{right}
+\newcommand{\oneline}[2]{%
+  \begin{tabular*}{\textwidth}{@{\hspace{6pt}}l@{\extracolsep{\fill}}r}
+    #1 & \textbf{#2} \\
+  \end{tabular*}\par\vspace{-1pt}}
+
+\newenvironment{points}{\begin{itemize}[leftmargin=18pt, label=\textbullet, itemsep=1.8pt, parsep=0pt, topsep=0pt, partopsep=0pt]}{\end{itemize}\vspace{5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\LARGE\bfseries DAKSH PANCHAL}\\[3pt]
+  \small +91 9910153794 $|$
+  \href{mailto:dakshpanchal08@gmail.com}{dakshpanchal08@gmail.com} $|$
+  \href{https://www.linkedin.com/in/dakshhpanchal}{linkedin.com/in/dakshhpanchal} $|$
+  \href{https://github.com/dakshhpanchal}{github.com/dakshhpanchal}
+\end{center}
+\vspace{-4pt}
+
+%----------EDUCATION----------
+\section{Education}
+\entry{\textbf{Delhi Technological University}}{Aug 2024 -- Jul 2028}
+      {B.Tech in Computer Science and Engineering, CGPA: 8.81/10 (up to 4th sem)}{Delhi, India}
+\entry{\textbf{Goodley Public School}}{2022 -- 2024}
+      {CBSE: Class X \textbf{94.8\%}, Class XII \textbf{95.4\%} \,$|$\, JEE Main 2024: AIR \textbf{11,214} (\textbf{99.3} percentile)}{Delhi, India}
+
+%----------WORK EXPERIENCE----------
+\section{Work Experience}
+\oneline{\textbf{SEVA First 2026 -- Software Engineer} $|$ \link{https://sewafirstryic.dtu.ac.in}{Website} $|$ Ministry of Education Initiative}{Sep 2026 -- Present}
+\begin{points}
+  \item Engineered the registration and evaluation platform, scaling production to \textbf{50k+} registrations and \textbf{1k+} daily visitors
+  \item Secured authentication with JWT sessions, email OTP, rate limiting and role-based access control across \textbf{3} user roles
+  \item Automated evaluator workflows, round management, CSV exports and daily tracker reports for the organizing team
+  \item Load-tested the backend with k6 at \textbf{10,000} concurrent virtual users against p95 latency thresholds
+\end{points}
+
+\oneline{\textbf{Parocare -- Full-Stack Engineer} $|$ Multi-Tenant Home-Care Agency SaaS $|$ \link{https://github.com/dakshhpanchal/parocare}{GitHub}}{Nov 2026 -- Present}
+\begin{points}
+  \item Architected a multi-tenant Fastify and TypeScript API on PostgreSQL with \textbf{42} tables across \textbf{16} domain modules
+  \item Delivered scheduling, visit verification, timesheets, billing and caregiver matching via Next.js portals
+  \item Enforced tenant isolation and per-request permission checks, validated by \textbf{50+} test files including Playwright suites
+  \item Deployed on Azure with Docker, Caddy and GitHub Actions CI pipelines publishing container images
+\end{points}
+
+%----------PROJECTS----------
+\section{Projects}
+\oneline{\textbf{Ecoz -- Android and Linux Device Continuity} $|$ Python, GTK 4, Kotlin, Jetpack Compose, TLS $|$ \link{https://github.com/dakshhpanchal/ecoz}{GitHub}}{2026}
+\begin{points}
+  \item Co-developed a serverless peer-to-peer link between Android and Linux in \textbf{49k+} lines of Python and Kotlin
+  \item Synchronized notifications, SMS, calls, files and clipboard over mDNS discovery with certificate-pinned TLS
+  \item Implemented proximity-based lock and unlock using a rotating Bluetooth beacon and hardware-backed signatures
+\end{points}
+
+\oneline{\textbf{Krear -- AI-Powered Career Intelligence Platform} $|$ Django, DRF, React, LLMs, Embeddings $|$ \link{https://github.com/dakshhpanchal/krear}{GitHub}}{2026}
+\begin{points}
+  \item Designed a RAG pipeline with Llama 3.3 70B and BGE embeddings to tailor resumes to job descriptions
+  \item Integrated LaTeX resume generation with automated ATS parseability scoring; deployed on Render and Vercel
+\end{points}
+
+\oneline{\textbf{Chess Engine -- Game AI System} $|$ C++, Flutter, Neural Networks $|$ \link{https://github.com/dakshhpanchal/chessy}{GitHub}}{2025}
+\begin{points}
+  \item Optimized bitboard move generation and alpha-beta search to reach depth \textbf{8} in under \textbf{200ms} per move
+  \item Trained a neural evaluator on \textbf{500K+} positions, improving move quality by \textbf{18\%} over heuristics
+\end{points}
+
+%----------SKILLS----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=6pt, label={}, itemsep=0pt, parsep=0pt, topsep=0pt]
+  \item \textbf{Languages:} C++, Python, TypeScript, JavaScript, Kotlin, Dart, SQL, Bash, Java
+  \item \textbf{Backend \& Databases:} Node.js, Express, Fastify, FastAPI, Django, PostgreSQL, Prisma, Drizzle, MongoDB
+  \item \textbf{Frontend \& Mobile:} React, Next.js, TanStack, Tailwind CSS, Flutter, Jetpack Compose
+  \item \textbf{Cloud \& DevOps:} Azure, Docker, GitHub Actions, CI/CD, Linux, Git, k6, Playwright
+    \item \textbf{AI \& Robotics:} LLM Integration, RAG, Embeddings, TensorFlow, OpenCV, ROS2, SLAM, MAVLink
+  \item \textbf{CS Fundamentals:} Data Structures \& Algorithms, OOP, DBMS, Operating Systems, Computer Networks
+\end{itemize}
+\vspace{2pt}
+
+%----------LEADERSHIP----------
+\section{Leadership Experience}
+\entry{\textbf{UGV-DTU Research Team}}{Aug 2024 -- Present}
+      {Software Engineer $\rightarrow$ Software Head $\rightarrow$ \textbf{Vice Captain}}{Delhi Technological University}
+\begin{points}
+  \item \textbf{Vice Captain:} Coordinate strategy and operations across software, hardware and competition logistics
+  \item \textbf{Software Head:} Led \textbf{15+} software engineers, owning architecture, code review and sprint planning
+  \item Programmed ROS2 SLAM navigation with LiDAR, stereo and IMU fusion, achieving \textbf{95\%} waypoint accuracy
+  \item Integrated MAVLink flight software on Pixhawk with \textbf{$<$100ms} latency and \textbf{50Hz} telemetry
+  \item Developed a ROS2 rover for UGVC 2026 with GPS waypoint navigation, turret vision and a teleop-to-GCS pipeline
+\end{points}
+
+%----------ACHIEVEMENTS----------
+\section{Achievements}
+\oneline{\textbf{Top 10 Global Rank}, Unmanned Ground Vehicle Challenge (UGVC 2026)}{Cairo, Egypt, 2026}
+\oneline{\textbf{Top 10 Global Rank}, International Space Drone Challenge (ISDC 2026)}{Manipal, India, 2026}
+\oneline{\textbf{Top 10 Global Rank}, Intelligent Ground Vehicle Competition (IGVC 2025)}{Michigan, USA, 2025}
+
+\end{document}
